@@ -2,6 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Mortal Hospital — Demo: El Doc</title>
 <meta name="claude:search" content="Juego de pelea 8-bit estilo Street Fighter II y Mortal Kombat ambientado en hospitales de Buenos Aires. Se elige entre cinco luchadores, con comandos de movimiento, combos, llaves y ataques especiales, y se pelea contra la CPU o contra otro jugador en escenarios inspirados en hospitales de CABA y el Gran Buenos Aires.">
@@ -173,7 +176,8 @@ document.querySelectorAll('#pad .b').forEach(b=>{
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(visualViewport.scale>1.01){const m=document.querySelector('meta[name=viewport]'),c=m.content;m.content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no';setTimeout(()=>{m.content=c},60)}});
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
-let _lt=0;window.addEventListener('touchend',e=>{const n=Date.now();if(n-_lt<500)e.preventDefault();_lt=n},{passive:false,capture:true});
+let _lt=0;window.addEventListener('touchstart',e=>{e.preventDefault()},{passive:false,capture:true});
+window.addEventListener('touchend',e=>{const n=Date.now();if(n-_lt<500)e.preventDefault();_lt=n},{passive:false,capture:true});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{
   ac();const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
