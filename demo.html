@@ -6,19 +6,21 @@
 <title>Mortal Hospital — Demo: El Doc</title>
 <meta name="claude:search" content="Juego de pelea 8-bit estilo Street Fighter II y Mortal Kombat ambientado en hospitales de Buenos Aires. Se elige entre cinco luchadores, con comandos de movimiento, combos, llaves y ataques especiales, y se pelea contra la CPU o contra otro jugador en escenarios inspirados en hospitales de CABA y el Gran Buenos Aires.">
 <style>
-html,body{margin:0;height:100%;background:#07070f;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:monospace}
+html,body{margin:0;height:100%;background:#07070f;overflow:hidden;touch-action:none;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:monospace}
 #stage{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;margin:0 auto}
 canvas{width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#000}
 #pad{display:none;position:fixed;left:0;right:0;bottom:0;height:min(40vh,230px);padding:8px 10px;box-sizing:border-box;justify-content:space-between;align-items:center;pointer-events:none}
 #pad .grp{display:grid;gap:7px;pointer-events:auto}
 #dp{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,52px)}
+#dp .b{border-radius:6px}
+#ab .b{border-radius:50%;width:60px;height:60px;justify-self:center;align-self:center}
 #ab{grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,70px)}
 .b{border:3px solid #ffffff55;border-radius:12px;background:#ffffff1f;color:#fff;font:bold 11px monospace;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
 .b.on{background:#ffd84acc;color:#000}
 #dp .l{grid-area:2/1}#dp .r{grid-area:2/3}#dp .u{grid-area:1/2}#dp .d{grid-area:3/2}
 .s1{background:#4aa3ff33}.s2{background:#ff4a7a33}.hv{background:#ffa03c26}
 @media (pointer:coarse){#pad{display:flex}}
-@media (pointer:coarse) and (orientation:landscape){#pad{height:46vh}#dp{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,44px)}#ab{grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,60px)}.b{opacity:.72}}
+@media (pointer:coarse) and (orientation:landscape){#pad{height:52vh;padding:6px 18px}#dp{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,46px);gap:5px}#ab{grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,60px);gap:6px}#ab .b{width:54px;height:54px;font-size:9.5px}.b{background:#ffffff14;border-color:#ffffff40;color:#ffffffcc;opacity:.55}.b.on{opacity:.9}.s1{background:#4aa3ff22}.s2{background:#ff4a7a22}.hv{background:#ffa03c1a}}
 </style>
 </head>
 <body>
@@ -166,6 +168,10 @@ document.querySelectorAll('#pad .b').forEach(b=>{
   const up=()=>{touch[k]=0;b.classList.remove('on')};
   b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);
 });
+['gesturestart','gesturechange','gestureend','dblclick'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+let _lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-_lt<350)e.preventDefault();_lt=n},{passive:false});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{
   ac();const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
